@@ -1,0 +1,205 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Van Life Financial Planner</title>
+
+    <style>
+        body {
+            background-color: #F5F0E5;
+            font-family: Arial, sans-serif;
+            color: #292C2A;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 30px;
+        }
+
+        h1 {
+            color: #233D32;
+            text-align: center;
+        }
+
+        h2 {
+            color: #B77945;
+            margin-top: 35px;
+        }
+
+        p {
+            text-align: center;
+        }
+
+        label {
+            display: inline-block;
+            min-width: 260px;
+            margin-bottom: 10px;
+        }
+
+        input {
+            padding: 10px;
+            border: 1px solid #CCCCCC;
+            border-radius: 8px;
+            font-size: 16px;
+            max-width: 100%;
+            box-sizing: border-box;
+        }
+
+        button {
+            background-color: #233D32;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 15px 25px;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #B77945;
+        }
+
+        #total {
+            color: #233D32;
+            font-size: 40px;
+        }
+
+        a {
+            color: #233D32;
+        }
+
+        .expense-card {
+            background-color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 25px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .expense-card h2 {
+            margin-top: 0;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <h1>Van Life Financial Planner</h1>
+
+    <p>
+        Plan your dream road trip and calculate
+        how much van life will cost!
+    </p>
+    <div class="expense-card">
+    <h2>Travel Expenses</h2>
+
+    <label for="miles">Trip Distance (Miles):</label>
+    <input type="number" id="miles" value="2000">
+
+    <br><br>
+
+    <label for="mpg">Fuel Efficiency (MPG):</label>
+    <input type="number" id="mpg" value="17">
+
+    <br><br>
+
+    <label for="gas">Gas Price Per Gallon ($):</label>
+    <input type="number" id="gas" value="3.50">
+
+    <br><br>
+
+    <label for="days">Trip Length (Days):</label>
+    <input type="number" id="days" value="30">
+
+    <br><br>
+
+    <label for="food">Daily Food Budget ($):</label>
+    <input type="number" id="food" value="20">
+
+    <br><br>
+
+    <label for="camping">Daily Camping Budget ($):</label>
+    <input type="number" id="camping" value="10">
+
+    </div>
+<div class="expense-card">
+    <h2>Van Ownership Expenses</h2>
+
+    <label for="insurance">Monthly Insurance ($):</label>
+    <input type="number" id="insurance" value="180">
+
+    <br><br>
+
+    <label for="maintenance">Monthly Maintenance ($):</label>
+    <input type="number" id="maintenance" value="100">
+
+    <br><br>
+
+    <label for="payment">Monthly Van Payment ($):</label>
+    <input type="number" id="payment" value="0">
+
+    </div>
+    </div>
+    <h2>Your Estimated Trip Cost</h2>
+
+    <h3 id="total">$0.00</h3>
+
+    <button id="calculate">Calculate My Trip!</button>
+
+    <p>
+        <a href="scratch.html">Back to Van Life Website</a>
+    </p>
+
+
+<script>
+    function calculateTrip() {
+
+        // Get the numbers from the input boxes
+        let miles = Number(document.getElementById("miles").value);
+        let mpg = Number(document.getElementById("mpg").value);
+        let gas = Number(document.getElementById("gas").value);
+        let days = Number(document.getElementById("days").value);
+        let food = Number(document.getElementById("food").value);
+        let camping = Number(document.getElementById("camping").value);
+        let insurance = Number(document.getElementById("insurance").value);
+        let maintenance = Number(document.getElementById("maintenance").value);
+        let payment = Number(document.getElementById("payment").value);
+
+        // Check that the inputs make sense
+        if (mpg <= 0 || days <= 0 ||
+            [miles, gas, food, camping, insurance, maintenance, payment]
+                .some(value => value < 0)) {
+            alert("Please enter valid positive trip values.");
+            return;
+        }
+
+        // Calculate travel expenses
+        let fuelCost = (miles / mpg) * gas;
+        let foodCost = days * food;
+        let campingCost = days * camping;
+
+        // Convert monthly expenses into trip expenses
+        let ownershipCost =
+            (insurance + maintenance + payment) * (days / 30);
+
+        // Calculate the total
+        let total = fuelCost + foodCost + campingCost + ownershipCost;
+
+        // Display the result
+        document.getElementById("total").textContent =
+            total.toLocaleString("en-US", {
+                style: "currency",
+                currency: "USD"
+            });
+    }
+
+    document.getElementById("calculate")
+        .addEventListener("click", calculateTrip);
+</script>
+
+</body>
+
+</html>

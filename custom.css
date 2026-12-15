@@ -1,0 +1,14 @@
+/* Custom overrides for the Start Bootstrap Resume theme. */
+:root { --bs-primary: #233D32; --bs-primary-rgb: 35,61,50; }
+#sideNav { background-color: #233D32 !important; }
+.text-primary { color: #B77945 !important; }
+a { color: #28614B; }
+a:hover { color: #B77945; }
+.btn-primary { background-color: #233D32; border-color: #233D32; }
+.btn-primary:hover { background-color: #B77945; border-color: #B77945; }
+.profile-initials { display:flex; align-items:center; justify-content:center; width:10rem; height:10rem; border-radius:50%; border:.5rem solid rgba(255,255,255,.25); color:white; font-size:3.2rem; font-weight:700; margin:auto; }
+@media (max-width:991px) { .profile-initials { display:none; } }
+.btn-primary,
+.btn-primary:hover {
+    color: white;
+}
